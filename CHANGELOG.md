@@ -4,6 +4,15 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-01
+
+- Added "One Inbox for Every Customer Reply" to the CS page. Every customer reply goes out from the Commslayer Main Support Inbox. Never reply from Gmail directly, and never reply in the voicemail inbox (Customer Support Line). Emails sent from Gmail do not show in Commslayer, so the team cannot see them and the customer may get a second reply.
+- Voicemails and calls: find the customer's email on the order, reply from the Main Support Inbox, then merge the voicemail ticket into that email ticket. A reply typed in the voicemail inbox never reaches the customer. Never mark a voicemail ticket resolved with only a voice-inbox reply. The CS page has no separate voicemail or phone section, so these steps live in the new section.
+- If a reply fails to send, start a new conversation in the Main Support Inbox (not Gmail) and merge the old ticket into it, so the full history is in one thread.
+- Before replying, search the customer's other Commslayer tickets by email and by phone so you do not repeat an answer someone already sent.
+- If no email can be found for a caller, flag it to Kevin's team instead of closing the ticket.
+- The daily checklist and the escalation quick reference point to the same rule. The ops playbook is unchanged.
+
 ## 2026-11-24
 
 - Updated the Order tracker section of the ops playbook from Abby's Nov 24, 2026 master tracker. The section is marked "Updated Nov 24, 2026 (from Abby's master tracker)." Nov 21 order rows are replaced with for-refund, shipping/processing, awaiting-decision, refund-confirmation, and already-refunded rows. Remaining action items and a To verify box (discrepancies vs earlier WhatsApp notes, not decisions) sit at the top of the section. The CS page and the other ops sections are unchanged.
