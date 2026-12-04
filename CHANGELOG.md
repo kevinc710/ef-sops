@@ -6,7 +6,7 @@ Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and re
 
 ## 2026-12-04
 
-- Dec 4, 2026 — Added Product sourcing (Amir) page (`sops/product-sourcing-amir.md`), linked from the CS page. 2-week trial from Dec 7: Amir coordinates with Cherry and the backup agents, keeps the SKU tracker, can remove unsourceable colors or sizes, and uses the escalation checklist before asking Kevin or Leandro to draft, switch supplier or change price. Backup agent names, contacts and prices stay in the private doc and sheet.
+- Dec 4, 2026 — Added Product sourcing (Amir) page (`sops/product-sourcing-amir.html`), linked from the CS page. 2-week trial from Dec 7: Amir coordinates with Cherry and the backup agents, keeps the SKU tracker, can remove unsourceable colors or sizes, and uses the escalation checklist before asking Kevin or Leandro to draft, switch supplier or change price. Backup agent names, contacts and prices stay in the private doc and sheet.
 
 ## 2026-12-03
 
