@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ellison &amp; Fitz — Product Sourcing (Amir)</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f9f7;
+    --surface: #ffffff;
+    --border: #e5e5e0;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #1a9b7b;
+    --accent-light: #e6f7f3;
+    --accent-dark: #147a62;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --radius: 10px;
+    --font: "Inter", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+    --cherry: #1a9b7b;
+    --cherry-light: #e6f7f3;
+    --cherry-dark: #147a62;
+    --none: #6b6b6b;
+    --none-light: #f0f0ee;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 16px;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-badge {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: 1px solid #b2e5d9;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ─── LAYOUT ─── */
+  .layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    min-width: 0;
+  }
+  main { min-width: 0; }
+
+  /* ─── SIDE NAV ─── */
+  .sidenav {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+  }
+  .sidenav-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 0 10px;
+  }
+  .sidenav a {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+  }
+  .sidenav a:hover { color: var(--text); background: #f0f0ee; }
+  .sidenav a.sub { padding-left: 20px; font-size: 12.5px; font-weight: 400; }
+
+  /* ─── HERO ─── */
+  .hero { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 12px; }
+  .hero p { color: var(--muted); max-width: 640px; }
+  .hero a { color: var(--accent-dark); font-weight: 500; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .meta-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .meta-chip strong { color: var(--text); font-weight: 600; }
+
+  /* ─── ALERT BOX ─── */
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .alert.green { background: var(--accent-light); border: 1px solid #b2e5d9; color: var(--accent-dark); }
+  .alert.yellow { background: var(--warn-light); border: 1px solid #fde68a; color: #92400e; }
+  .alert.red { background: var(--danger-light); border: 1px solid #fecaca; color: #991b1b; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+  .alert strong { font-weight: 600; }
+
+  /* ─── SECTION ─── */
+  .section { margin-bottom: 48px; scroll-margin-top: 80px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon { font-size: 20px; }
+  .section-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: 1px solid #b2e5d9;
+  }
+  .section-badge.updated { background: var(--warn-light); color: #92400e; border-color: #fde68a; }
+  .section-intro { font-size: 14px; color: #3a3a3a; margin-bottom: 16px; }
+  .section-intro a { color: var(--accent-dark); font-weight: 500; }
+
+  /* ─── CARDS / SUBSECTIONS ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li { font-size: 14px; color: #3a3a3a; line-height: 1.6; }
+  .card ul, .card ol { padding-left: 18px; margin-top: 6px; }
+  .card li { margin-bottom: 4px; }
+  .card a { color: var(--accent-dark); font-weight: 500; }
+
+  /* ─── PILLS / RULES ─── */
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0ee;
+    font-size: 14px;
+    color: #3a3a3a;
+  }
+  .rule-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .rule-row:first-child { padding-top: 0; }
+  .rule-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; font-weight: 700; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+
+  /* ─── TABLE ─── */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; min-width: 0; }
+  .sop-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
+  .sop-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .sop-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0ee; vertical-align: top; }
+  .sop-table tr:last-child td { border-bottom: none; }
+  .sop-table .prod { font-weight: 600; color: var(--text); }
+  .sop-table .date { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; width: 7.6em; min-width: 7.6em; }
+  .coverage-table { min-width: 820px; }
+  .coverage-table th:nth-child(1), .coverage-table td:nth-child(1) { min-width: 140px; }
+  .coverage-table th:nth-child(2), .coverage-table td:nth-child(2) { min-width: 150px; }
+  .coverage-table th:nth-child(3), .coverage-table td:nth-child(3) { min-width: 220px; }
+  .coverage-table th:nth-child(4), .coverage-table td:nth-child(4) { min-width: 180px; }
+  .notes { font-size: 13px; color: #3a3a3a; }
+
+  /* ─── SUPPLIER BADGES ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    line-height: 1.4;
+    max-width: 100%;
+  }
+  .badge.wrap { white-space: normal; text-align: left; }
+  .badge.cherry { background: var(--cherry-light); color: var(--cherry-dark); border: 1px solid #b2e5d9; }
+  .badge.none { background: var(--none-light); color: var(--none); border: 1px solid var(--border); }
+  .badge.status-live { background: var(--accent-light); color: var(--accent-dark); border: 1px solid #b2e5d9; }
+  .badge.status-open { background: var(--warn-light); color: #92400e; border: 1px solid #fde68a; }
+  .badge.status-off { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+  .badge.status-shipped { background: var(--accent-light); color: var(--accent-dark); border: 1px solid #b2e5d9; }
+  .badge.status-approved { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .badge.status-kevin { background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+  .badge.status-supplier { background: var(--warn-light); color: #92400e; border: 1px solid #fde68a; }
+  .badge.status-nosource { background: var(--none-light); color: var(--none); border: 1px solid var(--border); }
+  .badge.status-risk { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .stamp { font-size: 12.5px; color: var(--muted); margin: -4px 0 16px; }
+  .badge-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .callout.kevin { border-left-color: var(--danger); background: #fffbfb; }
+  .callout.kevin ol { padding-left: 20px; margin-top: 8px; }
+  .callout.kevin li { font-size: 14px; color: #3a3a3a; margin-bottom: 6px; line-height: 1.55; }
+  .callout.kevin li:last-child { margin-bottom: 0; }
+  .callout.verify { border-left-color: var(--warn); background: #fffdf8; }
+  .callout.verify p { font-size: 13px; color: var(--muted); margin: 0; }
+  .callout.verify ul { padding-left: 18px; margin-top: 8px; }
+  .callout.verify li { font-size: 13.5px; color: #3a3a3a; margin-bottom: 6px; line-height: 1.55; }
+  .callout.verify li:last-child { margin-bottom: 0; }
+  .order-id { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+  .tracker-table { min-width: 860px; margin-top: 0; }
+  .tracker-group {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: #f3f3f1;
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .tracker-card > .tracker-group:first-child { border-top: none; }
+  .cell-empty { color: var(--muted); }
+
+  /* ─── LEGEND ─── */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .legend-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border-top: 3px solid var(--border);
+  }
+  .legend-card.cherry { border-top-color: var(--cherry); }
+  .legend-card p { font-size: 13px; color: #3a3a3a; margin-top: 8px; line-height: 1.5; }
+  .legend-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+
+  /* ─── ROUTING CALLOUT ─── */
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--accent);
+  }
+  .callout h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+
+  /* ─── STATUS / OPEN ITEM CARDS ─── */
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .status-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .status-card p { font-size: 13.5px; color: #3a3a3a; line-height: 1.55; }
+
+  /* ─── ESCALATION BADGE ─── */
+  .escalate {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--danger-light);
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); padding-top: 24px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--text); }
+  footer a { color: var(--accent-dark); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 860px) {
+    nav { padding: 0 16px; }
+    .nav-link { display: none; }
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 16px 16px 64px;
+    }
+    .sidenav {
+      position: sticky;
+      top: 56px;
+      z-index: 90;
+      background: var(--bg);
+      margin: 0 -16px 24px;
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100vw;
+      min-width: 0;
+    }
+    .sidenav-label { display: none; }
+    .sidenav a, .sidenav a.sub {
+      display: inline-block;
+      flex-shrink: 0;
+      border-left: none;
+      margin-left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .sidenav a.sub { font-weight: 500; }
+    .hero h1 { font-size: 24px; }
+    .hero p { max-width: none; }
+    .legend { grid-template-columns: 1fr; }
+    .status-grid { grid-template-columns: 1fr; }
+    .card { padding: 16px 16px; }
+    .callout { padding: 16px; }
+
+    .card.table-card { background: transparent; border: none; padding: 0; overflow: visible; }
+    .table-stack { min-width: 0 !important; }
+    .table-stack thead { display: none; }
+    .table-stack, .table-stack tbody, .table-stack tr, .table-stack td {
+      display: block;
+      width: 100%;
+      min-width: 0 !important;
+    }
+    .table-stack tbody tr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      padding: 14px 16px 10px;
+    }
+    .table-stack tbody tr:last-child { margin-bottom: 0; }
+    .table-stack td {
+      padding: 6px 0;
+      border-bottom: none;
+    }
+    .table-stack td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .table-stack td.prod { font-size: 15px; padding-top: 0; }
+    .table-stack td.prod::before { display: none; }
+    .table-stack td.date { width: auto; }
+  }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="../"><span class="logo-dot"></span>Ellison &amp; Fitz</a>
+  <div class="nav-right">
+    <a class="nav-link" href="../">CS SOP</a>
+    <a class="nav-link" href="../ops/">Backend Ops</a>
+    <a class="nav-link" href="../CHANGELOG.md">Changelog</a>
+    <span class="nav-badge">Product Sourcing</span>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <aside class="sidenav" aria-label="Page sections">
+    <div class="sidenav-label">On this page</div>
+    <a href="#purpose">What this role is for</a>
+    <a href="#lane">Amir's lane</a>
+    <a href="#escalate">Bring in Kevin and Leandro</a>
+    <a href="#checklist">Escalation checklist</a>
+    <a href="#timing">Timing</a>
+    <a href="#stuck">Stuck orders</a>
+    <a href="#trial">Trial rules</a>
+  </aside>
+
+  <main>
+
+  <div class="hero">
+    <p class="hero-eyebrow">Product Sourcing · Amir</p>
+    <h1>Product Sourcing (Amir)</h1>
+    <p>How Amir tracks who fulfills each SKU and chases suppliers. Backup agent names, contacts and prices live only in the private SOP doc and the SKU Fulfillment Tracker sheet. Ask Kevin for access. Do not copy them here or anywhere public. Back to the <a href="../">main SOPs</a>.</p>
+    <div class="meta-row">
+      <span class="meta-chip"><strong>Brand:</strong> Ellison &amp; Fitz</span>
+      <span class="meta-chip"><strong>Owner:</strong> Amir, supervised by Daniela</span>
+      <span class="meta-chip"><strong>Status:</strong> 2-week trial from Mon Dec 7, 2026. Kevin and Leandro review it at the end.</span>
+    </div>
+  </div>
+
+  <div class="section" id="purpose">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">What this role is for</span>
+    </div>
+    <div class="card">
+      <p>We have a lot of SKUs. Amir keeps track of who fulfills each one and chases suppliers when something can't be sourced, so we are not scrambling after a product starts selling.</p>
+      <p><strong>Amir chases when:</strong></p>
+      <ul>
+        <li>a product or a color can't be sourced</li>
+        <li>a color, trim or size looks off from the listing</li>
+        <li>a new test batch needs a fulfiller</li>
+        <li>a product is doing well and has no confirmed source</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section" id="lane">
+    <div class="section-header">
+      <span class="section-icon">🛣️</span>
+      <span class="section-title">Amir's lane</span>
+    </div>
+    <div class="card table-card" style="padding: 0;">
+      <div class="table-wrap">
+        <table class="sop-table table-stack" style="margin-top: 0;">
+          <thead><tr><th>Amir does</th><th>Amir does not</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Amir does">Message Cherry in Slack <strong>#08-cherry-beehive</strong> and message the backup agents directly. Chase them until there is an answer.</td><td data-label="Amir does not">Mention the backup agents to Cherry or in #08. Ever.</td></tr>
+            <tr><td data-label="Amir does">Keep the SKU Fulfillment Tracker updated the same day: who fulfills what, quotes, ship times, gaps.</td><td data-label="Amir does not">Order from a new supplier, switch supplier or change a price without Kevin or Leandro's OK.</td></tr>
+            <tr><td data-label="Amir does">Remove a color or size from a Shopify listing when no one can source it.</td><td data-label="Amir does not">Draft a whole product without Kevin or Leandro's OK. Republish anything in Draft before Kevin checks it.</td></tr>
+            <tr><td data-label="Amir does">Handle the supplier side of a stuck order.</td><td data-label="Amir does not">Talk to customers. Abby handles the customer side, Redo and Commslayer.</td></tr>
+            <tr><td data-label="Amir does">Send a daily recap to Kevin and Leandro.</td><td data-label="Amir does not">Add logos or brand names to product photos or titles.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="alert red" style="margin-bottom: 0;">
+      <span class="alert-icon">⛔</span>
+      <div>Cherry must never ship something different from the listing (shade, trim, buttons, fabric, size) unless the customer has been told first. If a supplier can only send something different, Amir stops and brings in Kevin and Leandro, and tells Abby so she can talk to the customer.</div>
+    </div>
+    <div class="alert yellow" style="margin-bottom: 0;">
+      <span class="alert-icon">⚠️</span>
+      <div>Never mention China or 17track to customers.</div>
+    </div>
+  </div>
+  <div class="section" id="escalate">
+    <div class="section-header">
+      <span class="section-icon">📣</span>
+      <span class="section-title">Bring in Kevin and Leandro when</span>
+    </div>
+    <div class="card">
+      <p>Anything changes <strong>price, supplier, or what the customer gets</strong>. That includes:</p>
+      <ul>
+        <li>drafting a whole product</li>
+        <li>switching a product or color to a backup agent</li>
+        <li>a cost increase over $3, or a price change</li>
+        <li>shipping a "similar" item instead of the exact listing</li>
+      </ul>
+      <p>Ask in Slack and tag both of them. Fill in the checklist below first.</p>
+    </div>
+  </div>
+  <div class="section" id="checklist">
+    <div class="section-header">
+      <span class="section-icon">✅</span>
+      <span class="section-title">Escalation checklist</span>
+    </div>
+    <div class="card">
+      <p>Fill in every line before asking Kevin or Leandro to draft a product, switch supplier or change a price.</p>
+      <ol>
+        <li><strong>Meta status:</strong> scaling, testing or off. Tag Leandro in Slack to get it.</li>
+        <li><strong>Sales in the last 30 days.</strong> 3 or more is traction.</li>
+        <li><strong>Open orders:</strong> how many, how old the oldest is, and whether Abby has been told.</li>
+        <li><strong>Cherry:</strong> when you asked, and her reply word for word.</li>
+        <li><strong>Backup agent:</strong> price and ship time.</li>
+        <li><strong>Matches the listing?</strong> Use supplier photos or video. Check shade, trim, fabric and size.</li>
+        <li><strong>Scope:</strong> the whole product, or only certain colors or sizes.</li>
+        <li><strong>Margin:</strong> landed cost must be at or under 40% of the actual selling price. Flag any cost increase over $3.</li>
+        <li><strong>Your recommendation.</strong></li>
+      </ol>
+    </div>
+  </div>
+  <div class="section" id="timing">
+    <div class="section-header">
+      <span class="section-icon">⏱️</span>
+      <span class="section-title">Timing</span>
+    </div>
+    <div class="card table-card" style="padding: 0;">
+      <div class="table-wrap">
+        <table class="sop-table table-stack" style="margin-top: 0;">
+          <thead><tr><th>When</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td data-label="When">Same day</td><td data-label="What">Update the tracker after every chase.</td></tr>
+            <tr><td data-label="When">Same day</td><td data-label="What">Flag Kevin and Leandro if a product is scaling or has stuck orders.</td></tr>
+            <tr><td data-label="When">Every 48 hours</td><td data-label="What">Follow up with any supplier that hasn't answered, until it's resolved.</td></tr>
+            <tr><td data-label="When">2 days with no one able to fulfill</td><td data-label="What">Tell Kevin and Leandro, with the checklist filled in.</td></tr>
+            <tr><td data-label="When">End of every working day</td><td data-label="What">Daily recap to Kevin and Leandro: what was chased, what's resolved, what's waiting on them.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="section" id="stuck">
+    <div class="section-header">
+      <span class="section-icon">📦</span>
+      <span class="section-title">Stuck orders</span>
+    </div>
+    <div class="card">
+      <ol>
+        <li>Abby handles the customer: updates, swaps, store credit or refunds, through Redo and Commslayer.</li>
+        <li>Amir handles the supplier side: who has it, when it ships, or who else can source it.</li>
+        <li>Tell Abby what the supplier said the same day, so the customer hears the truth.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="section" id="trial">
+    <div class="section-header">
+      <span class="section-icon">🧪</span>
+      <span class="section-title">Trial rules</span>
+    </div>
+    <div class="card">
+      <p>This is a 2-week trial. If Amir can't keep up, or doesn't bring Kevin and Leandro in at the right time, the role goes back to them. What gets fulfilled matters. When in doubt, ask before acting.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Ellison &amp; Fitz — Product Sourcing (Amir) &nbsp;·&nbsp; <strong>Current as of December 4, 2026</strong></p>
+    <p style="margin-top: 6px;">Back to the <a href="../">main SOPs</a>. Dated history: <a href="../CHANGELOG.md">CHANGELOG</a>.</p>
+  </footer>
+
+  </main>
+</div>
+</body>
+</html>

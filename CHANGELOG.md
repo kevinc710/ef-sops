@@ -4,6 +4,10 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-04
+
+- Dec 4, 2026 — Added Product sourcing (Amir) page (`sops/product-sourcing-amir.html`), linked from the CS page. 2-week trial from Dec 7: Amir coordinates with Cherry and the backup agents, keeps the SKU tracker, can remove unsourceable colors or sizes, and uses the escalation checklist before asking Kevin or Leandro to draft, switch supplier or change price. Backup agent names, contacts and prices stay in the private doc and sheet.
+
 ## 2026-12-03
 
 - Dec 3, 2026 — Added Redo returns waiting on merchant approval: Abby owns the queue, 30-day window, check list, approve/partial/deny rules, and escalate over $200.
