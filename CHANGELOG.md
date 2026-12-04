@@ -4,6 +4,10 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-03
+
+- Dec 3, 2026 — Added Redo returns waiting on merchant approval: Abby owns the queue, 30-day window, check list, approve/partial/deny rules, and escalate over $200.
+
 ## 2026-11-24
 
 - Updated the Order tracker section of the ops playbook from Abby's Nov 24, 2026 master tracker. The section is marked "Updated Nov 24, 2026 (from Abby's master tracker)." Nov 21 order rows are replaced with for-refund, shipping/processing, awaiting-decision, refund-confirmation, and already-refunded rows. Remaining action items and a To verify box (discrepancies vs earlier WhatsApp notes, not decisions) sit at the top of the section. The CS page and the other ops sections are unchanged.
