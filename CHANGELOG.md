@@ -4,6 +4,10 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-06
+
+- Dec 6, 2026 — Added Social Comments & DMs (`sops/social-comments-dms.html`) and linked it from the CS page. Facebook and Instagram ad comments get a short public reply, then the fix happens in a DM. Public complaint replies do not include links, policy, money, tracking, or order details. Commslayer stays draft-only on those inboxes, new comments get the social-unanswered label, and that label is checked daily, including hidden comments.
+
 ## 2026-12-04
 
 - Dec 4, 2026 — Product sourcing (Amir): linked every tracker mention to the SKU Fulfillment Tracker sheet (SKU Tracker tab, restricted access).
