@@ -4,6 +4,12 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-07
+
+- Dec 7, 2026 — Product sourcing (Amir): source Cherry first in #08, then the backup agents directly, then Facebook groups only if the product is really scaling and Cherry and both backup agents can't. Do not search 1688, Alibaba or Temu first. Nothing is ordered from a backup or new agent without Kevin or Leandro's OK.
+- Dec 7, 2026 — Product sourcing (Amir): the SKU Fulfillment Tracker is the source of truth, updated the same day after every chase. Do not add Shopify product tags, vendor names, or anything in Shopify that shows who fulfills a SKU. Cherry's Beehive app can read product data.
+- Dec 7, 2026 — Product sourcing (Amir): Amir can tag Adam in Slack or DM him to look up an order's status, a SKU's sales in the last 30 days, or a listing match. Adam only reads and reports. Shopify changes, supplier switches, orders and price changes still need Kevin or Leandro's OK.
+
 ## 2026-12-04
 
 - Dec 4, 2026 — Product sourcing (Amir): linked every tracker mention to the SKU Fulfillment Tracker sheet (SKU Tracker tab, restricted access).

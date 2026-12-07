@@ -483,9 +483,11 @@
   <aside class="sidenav" aria-label="Page sections">
     <div class="sidenav-label">On this page</div>
     <a href="#purpose">What this role is for</a>
+    <a href="#source-order">Where to source</a>
     <a href="#lane">Amir's lane</a>
     <a href="#escalate">Bring in Kevin and Leandro</a>
     <a href="#checklist">Escalation checklist</a>
+    <a href="#adam">Ask Adam</a>
     <a href="#timing">Timing</a>
     <a href="#stuck">Stuck orders</a>
     <a href="#example">Real example</a>
@@ -520,6 +522,20 @@
       </ul>
     </div>
   </div>
+  <div class="section" id="source-order">
+    <div class="section-header">
+      <span class="section-icon">🔢</span>
+      <span class="section-title">Where to source, in order</span>
+    </div>
+    <div class="card">
+      <ol>
+        <li><strong>Cherry first,</strong> in Slack <strong>#08-cherry-beehive</strong>.</li>
+        <li><strong>If Cherry can't,</strong> message the backup agents directly. Their names are in the private SOP doc and the tracker. Never mention them to Cherry or in #08.</li>
+        <li><strong>Only if the product is really scaling</strong> (check Meta status with Leandro and sales in the last 30 days) and Cherry and both backup agents can't source it: go to Facebook sourcing groups, find a new agent, and gather quotes. Get the price, the ship time, and real photos or video that match the listing exactly.</li>
+      </ol>
+      <p>Amir does not search 1688, Alibaba or Temu himself as a first step. Nothing is ordered from a backup agent or a new agent without Kevin or Leandro's OK, with the escalation checklist filled in.</p>
+    </div>
+  </div>
   <div class="section" id="lane">
     <div class="section-header">
       <span class="section-icon">🛣️</span>
@@ -530,8 +546,9 @@
         <table class="sop-table table-stack" style="margin-top: 0;">
           <thead><tr><th>Amir does</th><th>Amir does not</th></tr></thead>
           <tbody>
-            <tr><td data-label="Amir does">Message Cherry in Slack <strong>#08-cherry-beehive</strong> and message the backup agents directly. Chase them until there is an answer.</td><td data-label="Amir does not">Mention the backup agents to Cherry or in #08. Ever.</td></tr>
-            <tr><td data-label="Amir does">Keep <a href="https://docs.google.com/spreadsheets/d/1dShkP68y7sYawXMbDyspjIHoklHif7UZ5LJkxs7m0Sw/edit#gid=799230035" target="_blank" rel="noopener">the tracker</a> updated the same day: who fulfills what, quotes, ship times, gaps.</td><td data-label="Amir does not">Order from a new supplier, switch supplier or change a price without Kevin or Leandro's OK.</td></tr>
+            <tr><td data-label="Amir does">Message Cherry first in Slack <strong>#08-cherry-beehive</strong>. If she can't, message the backup agents directly. Chase until there is an answer.</td><td data-label="Amir does not">Mention the backup agents to Cherry or in #08. Ever.</td></tr>
+            <tr><td data-label="Amir does">Treat the <a href="https://docs.google.com/spreadsheets/d/1dShkP68y7sYawXMbDyspjIHoklHif7UZ5LJkxs7m0Sw/edit#gid=799230035" target="_blank" rel="noopener">SKU Fulfillment Tracker</a> as the source of truth. Update it the same day after every chase so everyone knows who fulfills what, plus quotes, ship times and gaps.</td><td data-label="Amir does not">Order from a new supplier, switch supplier or change a price without Kevin or Leandro's OK.</td></tr>
+            <tr><td data-label="Amir does">Record who fulfills a SKU in the tracker only.</td><td data-label="Amir does not">Add Shopify product tags, vendor names, or anything in Shopify that shows who fulfills a SKU. Cherry's Beehive app is connected to the store and can read product data.</td></tr>
             <tr><td data-label="Amir does">Remove a color or size from a Shopify listing when no one can source it.</td><td data-label="Amir does not">Draft a whole product without Kevin or Leandro's OK. Republish anything in Draft before Kevin checks it.</td></tr>
             <tr><td data-label="Amir does">Handle the supplier side of a stuck order.</td><td data-label="Amir does not">Talk to customers. Abby handles the customer side, Redo and Commslayer.</td></tr>
             <tr><td data-label="Amir does">Send a daily recap to Kevin and Leandro.</td><td data-label="Amir does not">Add logos or brand names to product photos or titles.</td></tr>
@@ -570,7 +587,7 @@
       <span class="section-title">Escalation checklist</span>
     </div>
     <div class="card">
-      <p>Fill in every line before asking Kevin or Leandro to draft a product, switch supplier or change a price.</p>
+      <p>Fill in every line before asking Kevin or Leandro to draft a product, switch supplier or change a price. Tag Adam in Slack or DM him for an order's status, sales in the last 30 days, or a listing match. Meta status still comes from Leandro.</p>
       <ol>
         <li><strong>Meta status:</strong> scaling, testing or off. Tag Leandro in Slack to get it.</li>
         <li><strong>Sales in the last 30 days.</strong> 3 or more is traction.</li>
@@ -584,6 +601,21 @@
       </ol>
     </div>
   </div>
+  <div class="section" id="adam">
+    <div class="section-header">
+      <span class="section-icon">🤖</span>
+      <span class="section-title">Ask Adam for checks</span>
+    </div>
+    <div class="card">
+      <p>Adam is the ops bot. Amir can tag him in Slack or DM him to look things up for the escalation checklist:</p>
+      <ul>
+        <li>an order's status</li>
+        <li>a SKU's sales in the last 30 days</li>
+        <li>whether a supplier's item matches the listing</li>
+      </ul>
+      <p>Adam only reads and reports. Any Shopify change, supplier switch, order or price change still needs Kevin or Leandro's OK.</p>
+    </div>
+  </div>
   <div class="section" id="timing">
     <div class="section-header">
       <span class="section-icon">⏱️</span>
@@ -594,7 +626,7 @@
         <table class="sop-table table-stack" style="margin-top: 0;">
           <thead><tr><th>When</th><th>What</th></tr></thead>
           <tbody>
-            <tr><td data-label="When">Same day</td><td data-label="What">Update <a href="https://docs.google.com/spreadsheets/d/1dShkP68y7sYawXMbDyspjIHoklHif7UZ5LJkxs7m0Sw/edit#gid=799230035" target="_blank" rel="noopener">the tracker</a> after every chase.</td></tr>
+            <tr><td data-label="When">Same day</td><td data-label="What">Update <a href="https://docs.google.com/spreadsheets/d/1dShkP68y7sYawXMbDyspjIHoklHif7UZ5LJkxs7m0Sw/edit#gid=799230035" target="_blank" rel="noopener">the tracker</a> after every chase. It is the source of truth for who fulfills what.</td></tr>
             <tr><td data-label="When">Same day</td><td data-label="What">Flag Kevin and Leandro if a product is scaling or has stuck orders.</td></tr>
             <tr><td data-label="When">Every 48 hours</td><td data-label="What">Follow up with any supplier that hasn't answered, until it's resolved.</td></tr>
             <tr><td data-label="When">2 days with no one able to fulfill</td><td data-label="What">Tell Kevin and Leandro, with the checklist filled in.</td></tr>
@@ -631,7 +663,7 @@
           <ul>
             <li>Sales in the last 30 days for the loafer. 3 or more is traction.</li>
             <li>Meta status: tag Leandro in Slack to ask if it's scaling, testing or off.</li>
-            <li>Ask a backup agent if they can get the exact color and size, red in 11.5. Get price, ship time, and photos or video.</li>
+            <li>Cherry can't source it, so message the backup agents directly (not in #08). Ask if they can get the exact color and size, red in 11.5. Get price, ship time, and photos or video. Do not search 1688, Alibaba or Temu. Facebook groups come only if it is really scaling and both backup agents can't source it.</li>
             <li>Check it matches the listing: same shade, tassel, material and size.</li>
             <li>Margin: landed cost at or under 40% of the actual selling price. Flag any cost increase over $3.</li>
           </ul>
@@ -651,7 +683,7 @@
   </div>
 
   <footer>
-    <p>Ellison &amp; Fitz — Product Sourcing (Amir) &nbsp;·&nbsp; <strong>Current as of December 4, 2026</strong></p>
+    <p>Ellison &amp; Fitz — Product Sourcing (Amir) &nbsp;·&nbsp; <strong>Current as of December 7, 2026</strong></p>
     <p style="margin-top: 6px;">Back to the <a href="../">main SOPs</a>. Dated history: <a href="../CHANGELOG.md">CHANGELOG</a>.</p>
   </footer>
 
