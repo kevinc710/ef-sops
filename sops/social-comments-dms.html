@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ellison &amp; Fitz — Social Comments &amp; DMs</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f9f7;
+    --surface: #ffffff;
+    --border: #e5e5e0;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #1a9b7b;
+    --accent-light: #e6f7f3;
+    --accent-dark: #147a62;
+    --warn: #d97706;
+    --warn-light: #fef3c7;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --radius: 10px;
+    --font: "Inter", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 16px;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-badge {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: 1px solid #b2e5d9;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .layout {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    min-width: 0;
+  }
+  main { min-width: 0; }
+
+  .sidenav {
+    position: sticky;
+    top: 72px;
+    align-self: start;
+  }
+  .sidenav-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 0 10px;
+  }
+  .sidenav a {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+  }
+  .sidenav a:hover { color: var(--text); background: #f0f0ee; }
+
+  .hero { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 12px; }
+  .hero p { color: var(--muted); max-width: 640px; }
+  .hero a { color: var(--accent-dark); font-weight: 500; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .meta-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .meta-chip strong { color: var(--text); font-weight: 600; }
+
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .alert.green { background: var(--accent-light); border: 1px solid #b2e5d9; color: var(--accent-dark); }
+  .alert.yellow { background: var(--warn-light); border: 1px solid #fde68a; color: #92400e; }
+  .alert.red { background: var(--danger-light); border: 1px solid #fecaca; color: #991b1b; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+  .alert strong { font-weight: 600; }
+  .alert ul { margin: 8px 0 0 18px; }
+  .alert li { margin-bottom: 4px; }
+  .alert li:last-child { margin-bottom: 0; }
+
+  .section { margin-bottom: 48px; scroll-margin-top: 80px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon { font-size: 20px; }
+  .section-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: 1px solid #b2e5d9;
+  }
+  .section-badge.updated { background: var(--warn-light); color: #92400e; border-color: #fde68a; }
+  .section-intro { font-size: 14px; color: #3a3a3a; margin-bottom: 16px; }
+  .section-intro a { color: var(--accent-dark); font-weight: 500; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p, .card li { font-size: 14px; color: #3a3a3a; line-height: 1.6; }
+  .card ul, .card ol { padding-left: 18px; margin-top: 6px; }
+  .card li { margin-bottom: 4px; }
+  .card a { color: var(--accent-dark); font-weight: 500; }
+  .card p + p { margin-top: 8px; }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .status-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .status-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .status-card p { font-size: 13.5px; color: #3a3a3a; line-height: 1.55; }
+  .status-card p + p { margin-top: 8px; }
+
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  .callout.bad { border-left-color: var(--danger); background: #fffbfb; }
+  .callout.good { border-left-color: var(--accent); background: #f7fdfb; }
+  .callout h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .callout p, .callout li { font-size: 14px; color: #3a3a3a; line-height: 1.6; }
+  .callout ul { padding-left: 18px; margin-top: 8px; }
+  .callout li { margin-bottom: 4px; }
+
+  .template-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+  .template-block {
+    background: #f4f4f2;
+    border: 1px solid #e2e2de;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: #2a2a2a;
+  }
+
+  .escalate {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--danger-light);
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); padding-top: 24px; border-top: 1px solid var(--border); }
+  footer strong { color: var(--text); }
+  footer a { color: var(--accent-dark); }
+
+  @media (max-width: 860px) {
+    nav { padding: 0 16px; }
+    .nav-link { display: none; }
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 16px 16px 64px;
+    }
+    .sidenav {
+      position: sticky;
+      top: 56px;
+      z-index: 90;
+      background: var(--bg);
+      margin: 0 -16px 24px;
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100vw;
+      min-width: 0;
+    }
+    .sidenav-label { display: none; }
+    .sidenav a {
+      display: inline-block;
+      flex-shrink: 0;
+      border-left: none;
+      margin-left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .hero h1 { font-size: 24px; }
+    .hero p { max-width: none; }
+    .status-grid { grid-template-columns: 1fr; }
+    .card, .callout { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="../"><span class="logo-dot"></span>Ellison &amp; Fitz</a>
+  <div class="nav-right">
+    <a class="nav-link" href="../">CS SOP</a>
+    <a class="nav-link" href="../ops/">Backend Ops</a>
+    <a class="nav-link" href="../CHANGELOG.md">Changelog</a>
+    <span class="nav-badge">Social Comments</span>
+  </div>
+</nav>
+
+<div class="layout">
+
+  <aside class="sidenav" aria-label="Page sections">
+    <div class="sidenav-label">On this page</div>
+    <a href="#purpose">Purpose</a>
+    <a href="#sort">Sort the comment</a>
+    <a href="#public-reply">Public reply</a>
+    <a href="#dm">DM follow-up</a>
+    <a href="#example">Worked example</a>
+    <a href="#commslayer">Commslayer</a>
+    <a href="#escalate">Escalate</a>
+  </aside>
+
+  <main>
+
+  <div class="hero">
+    <p class="hero-eyebrow">Customer Support · Facebook and Instagram</p>
+    <h1>Social Comments &amp; DMs</h1>
+    <p>How we reply to Facebook and Instagram ad comments and DMs. The public reply shows we care. The fix happens in a DM. Back to the <a href="../">main SOPs</a>.</p>
+    <div class="meta-row">
+      <span class="meta-chip"><strong>Channels:</strong> Facebook and Instagram</span>
+      <span class="meta-chip"><strong>Public replies:</strong> a person approves each one</span>
+      <span class="meta-chip"><strong>As of:</strong> Dec 6, 2026</span>
+    </div>
+  </div>
+
+  <div class="section" id="purpose">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">Purpose</span>
+    </div>
+    <div class="alert green" style="margin-bottom: 0;">
+      <span class="alert-icon">👀</span>
+      <div>Ad comments are public, and every reply is seen by people deciding whether to buy. The public reply is there to show we care and to move the conversation private. It is not where we solve the problem.</div>
+    </div>
+  </div>
+
+  <div class="section" id="sort">
+    <div class="section-header">
+      <span class="section-icon">🗂️</span>
+      <span class="section-title">Sort the comment first</span>
+    </div>
+    <p class="section-intro">Read it and pick one path before you type anything.</p>
+    <div class="status-grid">
+      <div class="status-card">
+        <h3>Positive or neutral</h3>
+        <p><strong>Sounds like:</strong> "pretty", "I want this".</p>
+        <p>A short friendly reply. You can point to the product. No discount codes unless approved.</p>
+      </div>
+      <div class="status-card">
+        <h3>Question</h3>
+        <p><strong>Sounds like:</strong> sizing, shipping time, material.</p>
+        <p>A short public answer if it is general and factual. If it needs order details, move it to a DM.</p>
+      </div>
+      <div class="status-card">
+        <h3>Complaint</h3>
+        <p><strong>Sounds like:</strong> fit or size, quality, "doesn't look like the ad or picture", not received, "scam", "what are you going to do about it".</p>
+        <p>Use the public reply plus DM pattern below.</p>
+      </div>
+      <div class="status-card">
+        <h3>Spam, abuse, or competitor bait</h3>
+        <p>Hide it. No reply.</p>
+      </div>
+    </div>
+    <div class="alert yellow" style="margin-top: 12px; margin-bottom: 0;">
+      <span class="alert-icon">⚠️</span>
+      <div>Auto-hide is intentionally on (Kevin's call). Hidden complaints are reviewed and answered privately if they are factual.</div>
+    </div>
+  </div>
+
+  <div class="section" id="public-reply">
+    <div class="section-header">
+      <span class="section-icon">💬</span>
+      <span class="section-title">Public reply rules for complaints</span>
+    </div>
+    <div class="card">
+      <ul>
+        <li>1 to 2 sentences. Warm. Lowercase-casual brand voice.</li>
+        <li>Apologize, and say we sent them a message.</li>
+      </ul>
+    </div>
+    <div class="alert red">
+      <span class="alert-icon">⛔</span>
+      <div>
+        <strong>Never put any of this in the public reply:</strong>
+        <ul>
+          <li>Links, policy terms, return windows, deadlines, money amounts, tracking numbers, or order details</li>
+          <li>Any argument about the photos</li>
+          <li>Suppliers, warehouses, China, or tracking sites</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+      <h3>Template</h3>
+      <div class="template-block">hi {first name}, really sorry it didn't fit or look the way you expected. we just sent you a message so we can make it right</div>
+    </div>
+  </div>
+
+  <div class="section" id="dm">
+    <div class="section-header">
+      <span class="section-icon">✉️</span>
+      <span class="section-title">DM follow-up</span>
+    </div>
+    <div class="card">
+      <ol>
+        <li>Send the DM right after the public reply.</li>
+        <li>Ask for their order number, or the email they ordered with.</li>
+        <li>Offer the fix in this order: an exchange for the right size first, then a return. Store credit and refunds follow the <a href="../">Returns SOP</a> on the Customer Support page.</li>
+        <li>No amounts until a teammate confirms them. No signature in DMs.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Template</h3>
+      <div class="template-block">hi {first name}, sorry about the {item}. can you send us your order number or the email you ordered with? we'll get you set up with an exchange for the right size, or a return if you'd prefer</div>
+    </div>
+    <div class="alert green" style="margin-bottom: 0;">
+      <span class="alert-icon">✅</span>
+      <div>Once the order is found, handle it under the normal <a href="../">Returns</a>, damaged items, or WISMO SOP. Same rules as any other ticket.</div>
+    </div>
+  </div>
+
+  <div class="section" id="example">
+    <div class="section-header">
+      <span class="section-icon">🧩</span>
+      <span class="section-title">Worked example</span>
+      <span class="section-badge updated">Dec 6, 2026</span>
+    </div>
+    <p class="section-intro">Facebook ad: "Designed for comfort, built to stand out". A customer commented:</p>
+    <div class="card">
+      <div class="template-block">yeah I got my sweater. It doesn't look anything like the ad the bottom bunches and it's two sizes too small what are you going to do about it?!!</div>
+    </div>
+
+    <div class="callout bad">
+      <h3>Wrong (an AI draft)</h3>
+      <div class="template-block">Sorry the sweater didn't work out. You can start a return or size exchange within 30 days of delivery at [portal link]. If you think it's defective, email info@ within 48 hours of delivery with photos.</div>
+      <ul>
+        <li>It posts policy and a link where everyone can see them.</li>
+        <li>It reads as a brush-off.</li>
+        <li>It never asks for the order.</li>
+      </ul>
+    </div>
+
+    <div class="callout good" style="margin-bottom: 0;">
+      <h3>Right</h3>
+      <p>Use the public reply and the DM templates above. For this comment, {item} is the sweater. Do not add a link, a deadline, or a dollar amount.</p>
+      <p class="template-label">Public reply</p>
+      <div class="template-block">hi {first name}, really sorry it didn't fit or look the way you expected. we just sent you a message so we can make it right</div>
+      <p class="template-label">DM</p>
+      <div class="template-block">hi {first name}, sorry about the sweater. can you send us your order number or the email you ordered with? we'll get you set up with an exchange for the right size, or a return if you'd prefer</div>
+    </div>
+  </div>
+
+  <div class="section" id="commslayer">
+    <div class="section-header">
+      <span class="section-icon">🤖</span>
+      <span class="section-title">Commslayer setup</span>
+      <span class="section-badge updated">As of Dec 6, 2026</span>
+    </div>
+    <div class="card">
+      <ul>
+        <li>The Commslayer AI is attached to the Facebook and Instagram comment and DM inboxes in draft-only mode. Every public reply needs a person to approve it.</li>
+        <li>New Facebook and Instagram comments get the <strong>social-unanswered</strong> label. They are not auto-resolved.</li>
+        <li>Public complaints, and anything involving money, always stay on approval. That stays true even after auto-send is turned on for safe email intents.</li>
+        <li>Check the <strong>social-unanswered</strong> label every day, including comments that were hidden.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="escalate">
+    <div class="section-header">
+      <span class="section-icon">📣</span>
+      <span class="section-title">Escalate to Kevin or Leandro</span>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+      <p><span class="escalate">Stop and ask</span></p>
+      <ul>
+        <li>Threats of chargebacks or legal action</li>
+        <li>Influencer or press accounts</li>
+        <li>Viral or pile-on threads</li>
+        <li>Anything you are unsure about posting publicly</li>
+      </ul>
+      <p>Post in Slack <strong>#ops-support-escalations</strong> and tag Kevin or Leandro.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Ellison &amp; Fitz · Social Comments &amp; DMs · <strong>Current as of December 6, 2026</strong></p>
+    <p style="margin-top: 6px;">Back to the <a href="../">main SOPs</a>. Dated history: <a href="../CHANGELOG.md">CHANGELOG</a>.</p>
+  </footer>
+
+  </main>
+</div>
+</body>
+</html>
