@@ -4,6 +4,10 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-06
+
+- Dec 6, 2026 — Unsupported regions: the public refund policy (ellisonandfitz.com/policies/refund-policy) now has an International Returns section. The Return Portal issues labels for the US, Canada, the EU, the UK and Australia. Customers anywhere else should not ship items back on their own. They email info@ellisonandfitz.com with their order number within 30 days of delivery, and the team confirms the best option. Commslayer AI does not send unsupported countries to the portal. It adds a private note (country, order number, request) and hands the ticket to the team. It never promises store credit, a refund or keeping the item, and it never states money amounts. A Redo portal block for unsupported countries is requested and pending. Until it is confirmed, a portal return from an unsupported country is handled under the same rules.
+
 ## 2026-12-04
 
 - Dec 4, 2026 — Product sourcing (Amir): linked every tracker mention to the SKU Fulfillment Tracker sheet (SKU Tracker tab, restricted access).
