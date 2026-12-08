@@ -4,6 +4,10 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-08
+
+- Dec 8, 2026 — Added required listing vs supplier comparison image with every backup agent quote.
+
 ## 2026-12-07
 
 - Dec 7, 2026 — Product sourcing (Amir): source Cherry first in #08, then the backup agents directly, then Facebook groups only if the product is really scaling and Cherry and both backup agents can't. Do not search 1688, Alibaba or Temu first. Nothing is ordered from a backup or new agent without Kevin or Leandro's OK.
