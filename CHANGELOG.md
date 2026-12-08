@@ -4,6 +4,10 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-08
+
+- Dec 8, 2026 — Added required listing vs supplier comparison image with every backup agent quote.
+
 ## 2026-12-07
 
 - Dec 7, 2026 — Product sourcing (Amir): when Cherry can't source it, check the tier from last-30-day revenue and live Meta ads (tag Adam in #00-ellison-fitz-main-ops if you don't have Shopify; DMs to Adam don't work). Tier 1 (under $300 and no live ads): Cherry, then Lay and Hart, about 48 hours each; if nobody can, post "suggest draft" in #00-ellison-fitz-main-ops and stop. Tier 2 ($300 to $1,000, or any live ads): same order, with real quotes and photos; tag Kevin and Leandro before anything is drafted. Tier 3 (over $1,000, or scaling): never suggest a draft; tag them as soon as Cherry says no, then Lay, Hart, and Facebook groups. Never draft or unpublish a product yourself. Never mention Lay or Hart to Cherry.
