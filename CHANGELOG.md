@@ -4,6 +4,11 @@ Live SOP pages stay current. This file is the dated history of what changed.
 
 Do not stack "Updated Aug 14" footnotes on the CS page. Put the date here and rewrite the SOP body in place.
 
+## 2026-12-09
+
+- Dec 9, 2026 — Product sourcing (Amir): while Abby is out, through about Dec 12, 2026, an unshipped order change (remove an item, swap a size) is tagged to Cherry on that order's thread in #08-cherry-beehive, with the order number, the exact item or variant to pull, and what to ship. Check the thread first. Do not approve the Commslayer AI order edit. A shipped order is a Redo return or exchange. This goes back to Abby when she is back.
+- Dec 9, 2026 — Product sourcing (Amir): if Cherry and the backup agents can't source an item, flag it in #00-ellison-fitz-main-ops and stop. If Kevin or Leandro say it is worth saving under the revenue or ads threshold, run the Facebook groups search the same as for a scaling product. While Abby is out, draft the refund or exchange in Commslayer only; Kevin or Leandro issue it. When she is back, hand the customer side to her in #00. Only one person talks to the customer.
+
 ## 2026-12-08
 
 - Dec 8, 2026 — Added required listing vs supplier comparison image with every backup agent quote.
